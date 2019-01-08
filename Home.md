@@ -4,9 +4,11 @@ In NFV SDN use-cases,there may a requirement to update network interface stats i
 
 Packets statistics can be retrieved from opeflow aware switch using openflow message and using this kernel module ,packet statistics can be updated. 
 
-sysfs interface  (kobject creation and sysfs group creation ) is provided to userspace to enable netdev stats update on a give interface . 
-  
+sysfs interface  (kobject creation and sysfs group creation ) is provided to userspace to enable netdev stats update on a give interface.
+ 
+<pre>  
 echo "pr-s1-eth1" >  /sys/kernel/update_stats/update_stats  
+</pre>
  
 On sys file store function invocation (which will be called when the file is written in sysfs) , netstat group is added for the kernel object and corresponding store/ show functions are registered .
 
@@ -39,6 +41,8 @@ total 0
 </pre>
 
 To update stats on a  particular netdev device ,respective kernel sys file in interface statistics directory should be written to. Updated  stat value can be seen in ifconfig output. 
+<pre>
 echo 12345 >  /sys/kernel/pr-s1-eth2/statistics/rx_bytes
+</pre>
 
  
