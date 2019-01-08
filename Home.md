@@ -1,4 +1,5 @@
-Welcome to the kernel infra to update netdev stats in linux kernel wiki!
+
+<pre>Welcome to the kernel infra to update netdev stats in linux kernel wiki!
 
 In NFV SDN use-cases,there may a requirement to update network interface stats in linux kernel.All packet processing functionality happens at datapath and and kernel interface stats does not really reflect the packets forwarded/processed by datapath. 
 
@@ -38,4 +39,5 @@ total 0
 
 To update stats on a  particular netdev device ,respective kernel sys file in interface statistics directory should be written to. Updated  stat value can be seen in ifconfig output. 
 echo 12345 >  /sys/kernel/pr-s1-eth2/statistics/rx_bytes
+</pre>
  
